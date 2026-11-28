@@ -105,7 +105,19 @@ resource "aws_security_group" "web" {
     security_groups  = []
     self             = false
     to_port          = 80
-  }]
+    },
+    {
+      cidr_blocks      = []
+      description      = "SSH from EC2 Instance Connect"
+      from_port        = 22
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = ["pl-0e4bcff02b13bef1e"]
+      protocol         = "tcp"
+      security_groups  = []
+      self             = false
+      to_port          = 22
+    },
+  ]
   name                   = "drill-web-sg"
   region                 = "us-east-1"
   revoke_rules_on_delete = null
